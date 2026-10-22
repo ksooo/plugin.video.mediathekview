@@ -1,3 +1,6 @@
+v1.7.0
+- The detail panel next to a listing shows the channel a film was broadcast on.
+
 v1.6.0
 - Long listings are split into pages. How many films a page shows can be set in the settings; this replaces the limit on search results.
 - The detail panel next to a listing shows the date and time a film was broadcast.
