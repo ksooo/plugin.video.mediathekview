@@ -336,11 +336,11 @@ put the films, not where the screen would show them - a page is therefore
 not "the next 250 as sorted", which is also what lets `_gotoShow` work out
 the page a film is on before opening it.
 
-## The broadcast time
+## The channel and the broadcast time
 
 `resources/lib/ui/filmlistUi.py`
 
-It stands in front of the description, which looks like something to tidy
+They stand in front of the description, which looks like something to tidy
 away and is not: Kodi's own fields carry a broadcast as a date and drop the
 time of day - `ListItem.Premiered`, which is what Estuary shows beside a
 listing, is a date. The time only reaches a skin through the item's own
@@ -351,6 +351,9 @@ which is where the addon this one is forked from had it, too.
 It is written the way Kodi's region settings say (`xbmc.getRegion`), without
 the seconds those carry: a broadcast is announced to the minute. A label
 says what it is, which a date in front of a description does not.
+
+The channel is the film's `studio` too, but Estuary shows that only as a
+logo, and only where `resource.images.studios.white` has one for it.
 
 ## Which picture goes where
 

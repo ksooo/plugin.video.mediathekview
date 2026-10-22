@@ -215,17 +215,18 @@ class FilmlistUi(object):
         if pFilm.seconds is not None and pFilm.seconds > 0:
             info_labels['duration'] = pFilm.seconds
 
+        heading = [self.plugin.language(30137).format(pFilm.channel)]
         if pFilm.aired is not None and pFilm.aired != 0:
             ndate = datetime.fromtimestamp(pFilm.aired)
             airedstring = ndate.isoformat().replace('T', ' ')
             info_labels['date'] = ndate.isoformat()
             info_labels['aired'] = airedstring[:10]
             info_labels['dateadded'] = airedstring
-            # In front of the description, because that is the only text of
-            # ours a skin shows beside a listing. Kodi's own fields carry the
-            # broadcast as a date and drop the time of day.
-            info_labels['plot'] = _broadcast(
-                self.plugin.language(30136), ndate, pFilm.description)
+            heading.append(_broadcast(self.plugin.language(30136), ndate))
+        # In front of the description, because that is the only text of ours
+        # a skin shows beside a listing. Kodi's own fields carry the broadcast
+        # as a date and drop the time of day.
+        info_labels['plot'] = _withHeading(heading, pFilm.description)
 
         (icon, fanart) = artFor(self.plugin.path, pFilm.channel)
         still = (self.stills.get((pFilm.show, season, episode))
@@ -355,11 +356,15 @@ class FilmlistUi(object):
         return contextmenu
 
 
-def _broadcast(label, when, description):
-    """ The description with the broadcast time in front of it """
-    shown = label.format(when.strftime('%s %s' % (_region('dateshort', DATE_FORMAT),
-                                                  _region('time', TIME_FORMAT))))
-    return '%s\n\n%s' % (shown, description) if description else shown
+def _broadcast(label, when):
+    """ The broadcast time, written the way the region settings say """
+    return label.format(when.strftime('%s %s' % (_region('dateshort', DATE_FORMAT),
+                                                 _region('time', TIME_FORMAT))))
+
+
+def _withHeading(heading, description):
+    """ The description with the channel and the broadcast time in front of it """
+    return '\n\n'.join(part for part in ('\n'.join(heading), description) if part)
 
 
 def _region(name, fallback):

@@ -137,6 +137,10 @@ msgctxt "#30136"
 msgid "Broadcast: {}"
 msgstr "Broadcast: {}"
 
+msgctxt "#30137"
+msgid "Channel: {}"
+msgstr "Channel: {}"
+
 msgctxt "#30171"
 msgid "Aired Date"
 msgstr "Aired Date"
