@@ -1,3 +1,6 @@
+v1.7.1
+- Updating the film database no longer writes warnings to the Kodi log.
+
 v1.7.0
 - The detail panel next to a listing shows the channel a film was broadcast on.
 
