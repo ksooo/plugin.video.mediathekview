@@ -65,7 +65,7 @@ class ProgressDialogTest(unittest.TestCase):
 
     def test_the_first_phase_opens_the_dialog_with_its_heading(self):
         self.dialog.create(DOWNLOAD)
-        self.assertEqual(self._shown().creates, [('Database update in progress', None)])
+        self.assertEqual(self._shown().creates, [('Database update in progress', '')])
 
     def test_the_second_phase_keeps_the_dialog_and_changes_the_heading(self):
         self.dialog.create(DOWNLOAD)
@@ -82,6 +82,14 @@ class ProgressDialogTest(unittest.TestCase):
         self.dialog.create(UPDATE)
         (percent, _, _) = self._shown().updates[-1]
         self.assertEqual(percent, 0)
+
+    def test_missing_texts_reach_kodi_as_empty_strings(self):
+        # Kodi logs a deprecation warning for every None it gets for a string.
+        self.dialog.create(DOWNLOAD)
+        self.dialog.update(50, message='Filmliste-akt')
+        self.dialog.create(UPDATE)
+        self.assertEqual(self._shown().updates,
+                         [(50, '', 'Filmliste-akt'), (0, 'Mediathek Database Update', '')])
 
     def test_closing_lets_go_of_the_dialog(self):
         self.dialog.create(DOWNLOAD)

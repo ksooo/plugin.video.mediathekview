@@ -216,6 +216,12 @@ class KodiProgressDialog(object):
     def __del__(self):
         self.close()
 
+    def _text(self, text):
+        """Resolves a string id; Kodi expects '' and not None for no text."""
+        if text is None:
+            return ''
+        return self.language(text) if isinstance(text, int) else text
+
     def create(self, heading=None, message=None):
         """
         Shows a progress dialog to the user
@@ -227,10 +233,8 @@ class KodiProgressDialog(object):
             message(str|int): Text of the progress dialog.
                 Can be a string or a numerical id to a localized text.
         """
-        heading = self.language(heading) if isinstance(
-            heading, int) else heading
-        message = self.language(message) if isinstance(
-            message, int) else message
+        heading = self._text(heading)
+        message = self._text(message)
         if self.pgdialog is None:
             self.pgdialog = xbmcgui.DialogProgressBG()
             self.pgdialog.create(heading, message)
@@ -251,10 +255,8 @@ class KodiProgressDialog(object):
                 Can be a string or a numerical id to a localized text.
         """
         if self.pgdialog is not None:
-            heading = self.language(heading) if isinstance(
-                heading, int) else heading
-            message = self.language(message) if isinstance(
-                message, int) else message
+            heading = self._text(heading)
+            message = self._text(message)
             self.pgdialog.update(percent, heading, message)
 
     def url_retrieve_hook(self, blockcount, blocksize, totalsize):
